@@ -1,0 +1,94 @@
+<div class="example-card">
+  <div class="example-header">
+    <h2>5. Advanced: Timer and Prefetch</h2>
+    <span class="tag">Advanced Features</span>
+  </div>
+  
+  <div class="example-description">
+    <p>Advanced defer features: timer-based loading and prefetching strategies.</p>
+    <p><strong>Use case:</strong> Timed reveals, optimistic loading, performance optimization</p>
+  </div>
+  
+  <div class="feature-section">
+    <h3>Timer Trigger</h3>
+    <div class="example-code">
+      <pre><code>&#64;defer (on timer(3s)) &#123;
+  &lt;app-heavy-component /&gt;
+&#125; &#64;placeholder &#123;
+  &lt;p&gt;Loading in 3 seconds...&lt;/p&gt;
+&#125;</code></pre>
+    </div>
+    
+    <div class="demo-box">
+      @defer (on timer(3s)) {
+        <app-heavy-component />
+      } @placeholder {
+        <div class="timer-placeholder">
+          <div class="icon">Timer</div>
+          <p>Component will load automatically in 3 seconds...</p>
+          <div class="timer-bar">
+            <div class="timer-fill"></div>
+          </div>
+          <small>Using timer trigger</small>
+        </div>
+      } @loading (minimum 500ms) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Timer elapsed, loading component...</p>
+        </div>
+      }
+    </div>
+  </div>
+  
+  <div class="feature-section">
+    <h3>Prefetch Strategy</h3>
+    <div class="example-code">
+      <pre><code>&#64;defer (on interaction; prefetch on idle) &#123;
+  &lt;app-heavy-component /&gt;
+&#125;
+
+// Prefetches the bundle when browser is idle
+// But only renders when user interacts</code></pre>
+    </div>
+    
+    <div class="info-box">
+      <h4>Prefetch Options:</h4>
+      <ul>
+        <li><code>prefetch on idle</code> - Download when browser has spare time</li>
+        <li><code>prefetch on viewport</code> - Download when near viewport</li>
+        <li><code>prefetch on interaction</code> - Download on user action</li>
+        <li><code>prefetch on hover</code> - Download on hover (great for links)</li>
+        <li><code>prefetch on timer(2s)</code> - Download after delay</li>
+      </ul>
+    </div>
+    
+    <div class="demo-box">
+      @defer (on interaction; prefetch on idle) {
+        <app-heavy-component />
+      } @placeholder {
+        <div class="prefetch-placeholder">
+          <div class="icon">Lightning</div>
+          <p>Click to load (prefetched on idle)</p>
+          <small>Bundle downloaded in background, renders instantly on click</small>
+        </div>
+      } @loading (minimum 100ms) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Rendering prefetched component...</p>
+        </div>
+      }
+    </div>
+  </div>
+  
+  <div class="example-notes">
+    <h4>Key Points:</h4>
+    <ul>
+      <li><strong>Timer trigger</strong>: <code>&#64;defer (on timer(Xs))</code> loads after X seconds</li>
+      <li><strong>Prefetch</strong>: Downloads bundle before rendering</li>
+      <li>Separate triggers for <strong>fetching</strong> vs <strong>rendering</strong></li>
+      <li>Prefetch optimizes perceived performance - component appears instantly</li>
+      <li>Multiple triggers can be combined: <code>on hover; on interaction</code></li>
+      <li>Perfect for progressive enhancement and performance optimization</li>
+    </ul>
+  </div>
+</div>

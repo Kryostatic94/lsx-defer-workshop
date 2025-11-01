@@ -1,0 +1,25 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>{{ title }}</h1>
+    <p class="subtitle">
+      Learn how to optimize your Angular application with deferrable views
+    </p>
+    <div class="intro">
+      <p><strong>Deferrable views</strong> let you lazy load components and their dependencies declaratively in templates.</p>
+      <p>This reduces initial bundle size and improves application performance.</p>
+    </div>
+  </header>
+
+  <main class="content">
+    <app-defer-basic />
+    <app-defer-viewport />
+    <app-defer-idle />
+    <app-defer-interaction />
+    <app-defer-advanced />
+  </main>
+
+  <footer class="app-footer">
+    <p>Open the browser console to see component lifecycle logs</p>
+    <p>Open Network tab to see bundles being loaded on demand</p>
+  </footer>
+</div>

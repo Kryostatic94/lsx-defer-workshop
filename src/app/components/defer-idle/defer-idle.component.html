@@ -1,0 +1,57 @@
+<div class="example-card">
+  <div class="example-header">
+    <h2>3. Defer on Idle</h2>
+    <span class="tag">Idle Trigger</span>
+  </div>
+  
+  <div class="example-description">
+    <p>The component loads when the browser is idle (no critical tasks running).</p>
+    <p><strong>Use case:</strong> Analytics, chat widgets, non-critical features, background services</p>
+  </div>
+  
+  <div class="example-code">
+    <pre><code>&#64;defer (on idle) &#123;
+  &lt;app-heavy-component /&gt;
+&#125; &#64;placeholder &#123;
+  &lt;p&gt;Will load when browser is idle&lt;/p&gt;
+&#125; &#64;loading &#123;
+  &lt;p&gt;Browser idle detected, loading...&lt;/p&gt;
+&#125;</code></pre>
+  </div>
+  
+  <div class="example-demo">
+    <div class="info-box">
+      <p><strong>This component should load automatically after a few seconds</strong></p>
+      <p>Angular uses <code>requestIdleCallback</code> to detect when the browser has finished critical work.</p>
+    </div>
+    
+    <div class="defer-container">
+      @defer (on idle) {
+        <app-heavy-component />
+      } @placeholder {
+        <div class="placeholder idle-placeholder">
+          <div class="placeholder-icon">Idle</div>
+          <p>Waiting for browser to be idle...</p>
+          <small>Component will load automatically when browser has spare time</small>
+        </div>
+      } @loading (minimum 500ms) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Browser idle detected, loading component...</p>
+        </div>
+      }
+    </div>
+  </div>
+  
+  <div class="example-notes">
+    <h4>Key Points:</h4>
+    <ul>
+      <li><strong>&#64;defer (on idle)</strong>: Loads when browser is idle</li>
+      <li>Uses <code>requestIdleCallback</code> API</li>
+      <li>Perfect for non-critical features that should not block main thread</li>
+      <li>Analytics scripts, chat widgets, social media embeds</li>
+      <li>Improves perceived performance by prioritizing critical content</li>
+      <li>Fallback to timeout if idle callback not supported</li>
+    </ul>
+  </div>
+</div>

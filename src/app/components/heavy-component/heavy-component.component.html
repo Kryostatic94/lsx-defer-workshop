@@ -1,0 +1,28 @@
+<div class="heavy-component">
+  <div class="header">
+    <h3>Heavy Component Loaded</h3>
+    <span class="timestamp">Loaded at: {{ loadedAt }}</span>
+  </div>
+  
+  <div class="content">
+    <p>This component simulates a heavy, resource-intensive component that you might want to defer loading.</p>
+    
+    <button (click)="performHeavyOperation()" class="action-btn">
+      Perform Heavy Operation
+    </button>
+    
+    <div class="data-list">
+      <h4>Sample Data ({{ data.length }} items)</h4>
+      <div class="data-items">
+        @for (item of data.slice(0, 10); track $index) {
+          <div class="data-item">{{ item }}</div>
+        }
+        <div class="data-item more">... and {{ data.length - 10 }} more items</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <small>Check console to see lifecycle logs</small>
+  </div>
+</div>

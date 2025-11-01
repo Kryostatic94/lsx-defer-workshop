@@ -1,0 +1,55 @@
+<div class="example-card">
+  <div class="example-header">
+    <h2>2. Defer on Viewport</h2>
+    <span class="tag">Viewport Trigger</span>
+  </div>
+  
+  <div class="example-description">
+    <p>The component loads automatically when it enters the viewport (becomes visible).</p>
+    <p><strong>Use case:</strong> Images, videos, content below the fold, infinite scroll</p>
+  </div>
+  
+  <div class="example-code">
+    <pre><code>&#64;defer (on viewport) &#123;
+  &lt;app-heavy-component /&gt;
+&#125; &#64;placeholder &#123;
+  &lt;p&gt;Scroll down to load this component&lt;/p&gt;
+&#125; &#64;loading &#123;
+  &lt;p&gt;Component entering viewport...&lt;/p&gt;
+&#125;</code></pre>
+  </div>
+  
+  <div class="spacer">
+    <p>Scroll down to see the component load</p>
+  </div>
+  
+  <div class="example-demo">
+    <div class="defer-container">
+      @defer (on viewport) {
+        <app-heavy-component />
+      } @placeholder {
+        <div class="placeholder viewport-placeholder">
+          <div class="placeholder-icon">Viewport</div>
+          <p>Component will load when you scroll to this area</p>
+          <small>Using Intersection Observer API under the hood</small>
+        </div>
+      } @loading (minimum 500ms) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Component entering viewport, loading...</p>
+        </div>
+      }
+    </div>
+  </div>
+  
+  <div class="example-notes">
+    <h4>Key Points:</h4>
+    <ul>
+      <li><strong>&#64;defer (on viewport)</strong>: Loads when element enters viewport</li>
+      <li>Uses Intersection Observer API for efficient detection</li>
+      <li>Perfect for lazy loading images, videos, or heavy content</li>
+      <li>Improves initial page load performance</li>
+      <li>Component stays loaded after first appearance</li>
+    </ul>
+  </div>
+</div>

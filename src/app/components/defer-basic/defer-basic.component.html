@@ -1,0 +1,61 @@
+<div class="example-card">
+  <div class="example-header">
+    <h2>1. Basic Defer</h2>
+    <span class="tag">Manual Trigger</span>
+  </div>
+  
+  <div class="example-description">
+    <p>The component is deferred and loaded only when you click the button.</p>
+    <p><strong>Use case:</strong> User-initiated actions, modals, complex forms</p>
+  </div>
+  
+  <div class="example-code">
+    <pre><code>&#64;defer (when showComponent) &#123;
+  &lt;app-heavy-component /&gt;
+&#125; &#64;placeholder &#123;
+  &lt;p&gt;Component not loaded yet&lt;/p&gt;
+&#125; &#64;loading &#123;
+  &lt;p&gt;Loading component...&lt;/p&gt;
+&#125;</code></pre>
+  </div>
+  
+  <div class="example-demo">
+    <button (click)="loadComponent()" [disabled]="showComponent" class="trigger-btn">
+      {{ showComponent ? 'Component Loaded' : 'Click to Load Component' }}
+    </button>
+    
+    <div class="defer-container">
+      @defer (when showComponent) {
+        <app-heavy-component />
+      } @placeholder {
+        <div class="placeholder">
+          <div class="placeholder-icon">Package</div>
+          <p>Component not loaded yet. Click the button above to load it.</p>
+          <small>The component bundle is not downloaded until triggered</small>
+        </div>
+      } @loading (minimum 500ms) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Loading component...</p>
+        </div>
+      } @error {
+        <div class="error">
+          <p>Failed to load component</p>
+          <button (click)="showComponent = false">Retry</button>
+        </div>
+      }
+    </div>
+  </div>
+  
+  <div class="example-notes">
+    <h4>Key Points:</h4>
+    <ul>
+      <li><strong>&#64;defer (when condition)</strong>: Component loads when condition becomes true</li>
+      <li><strong>&#64;placeholder</strong>: Shows before the component loads</li>
+      <li><strong>&#64;loading</strong>: Shows during the loading phase</li>
+      <li><strong>&#64;error</strong>: Shows if loading fails</li>
+      <li>Component bundle is downloaded only when needed</li>
+      <li>Check console for lifecycle logs</li>
+    </ul>
+  </div>
+</div>
